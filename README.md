@@ -71,6 +71,61 @@ newwo-wiki/
 
 ## 协作与维护规范（内部协作者）
 
+### 分支权限说明
+
+本仓库已开启 `main` 分支保护：
+
+- **`main` 分支**：仅 [@ScottHong1](https://github.com/ScottHong1) 可直接推送或合并 PR，禁止强制推送和删除分支。
+- **其他同事（Write 权限）**：可创建并推送功能分支、发起 Pull Request（PR），不可直接推送或合并到 `main`。
+
+### 使用方法：如何上传资料与提交 PR
+
+#### 方式一：GitHub 网页端上传 / 编辑（适合单文件、小改动）
+
+1. 打开对应的产品系列目录（例如 [`耘光-YG/`](耘光-YG)）。
+2. 点击右上角 **Add file** → **Create new file**（新建文档）或 **Upload files**（上传文件）；修改已有文件则打开文件后点击右上角编辑图标。
+3. 完成后在页面底部提交区域：
+   - 填写清晰的 Commit 标题（例如 `docs(YG): 新增 M100B 产品说明`）。
+   - 勾选 **`Create a new branch for this commit and start a pull request`**（由于 `main` 已受保护，请勿选择直接提交到 `main`）。
+4. 点击 **Propose changes** → 在 PR 页面补充修改说明 → 点击 **Create pull request**。
+5. 等待 [@ScottHong1](https://github.com/ScottHong1) 审核并合并到 `main`。
+
+> 小技巧：在网页端想新建子目录（如 `耘光-YG/M100B-智能气象站/README.md`），点击 **Create new file** 后在文件名输入框直接输入带 `/` 的完整路径即可自动创建目录。
+
+#### 方式二：本地 Git 命令行提交 PR（适合多文件、批量更新）
+
+```bash
+# 1. 克隆仓库（首次使用）
+git clone https://github.com/NewWo-Technology/newwo-wiki.git
+cd newwo-wiki
+
+# 2. 同步最新 main，并基于它新建分支（不要直接在 main 上改）
+git checkout main
+git pull origin main
+git checkout -b docs/yg-m100b
+
+# 3. 按下方目录约定新增或修改文件后，暂存并提交
+git add .
+git commit -m "docs(YG): 新增 M100B 产品说明"
+
+# 4. 推送自己的分支到远程（请勿 push 到 main）
+git push -u origin docs/yg-m100b
+```
+
+5. 打开仓库首页，点击顶部提示的 **Compare & pull request**（确认 `base: main` ← `compare: 你的分支`），填写改动摘要后点击 **Create pull request**。
+6. 如审核有修改意见，直接在**同一本地分支**继续修改、`commit` 并 `git push`，PR 会自动更新。
+7. 合并后可清理本地已合并的分支：
+
+```bash
+git checkout main
+git pull origin main
+git branch -d docs/yg-m100b
+```
+
+#### 方式三：无仓库写权限时
+
+点击仓库右上角 **Fork** 到个人账号下，在自己的 Fork 仓库里新建分支并修改，再向 `NewWo-Technology/newwo-wiki` 的 `main` 分支发起 Pull Request。
+
 ### 目录与文件命名约定
 
 新增产品资料时，建议在对应系列目录下按 `型号-产品名/` 建立子目录，并保持统一的文件命名：
@@ -88,15 +143,19 @@ newwo-wiki/
 
 > 命名建议：避免空格与特殊字符；版本号或日期统一使用 `V1.0`、`YYYY-MM-DD` 格式；如单产品内容较简短，可直接放在 `README.md` 中。
 
-### 提交与审核流程
+### 提交与审核规范
 
-1. **分支与 PR**：建议新建分支并提交 Pull Request，避免未经复核直接向 `main` 提交内容。
-2. **合规复核**：合入前须核查是否符合下方[内容红线](#内容红线)，确保无敏感信息、外链有效、格式正常。
-3. **Commit 提交规范**（建议）：
-   - `docs(YG): ...` / `docs(LK): ...` / `docs(KK): ...` / `docs(SK): ...` — 更新对应系列产品文档
-   - `docs: ...` — 更新仓库级说明文档
-   - `chore: ...` — 目录结构或仓库维护调整
-4. **审核负责人**：`待补充`
+- **分支命名建议**：`docs/<系列>-<简述>`，例如 `docs/yg-m100b`、`docs/kk-faq`、`chore/update-readme`。
+- **Commit 提交规范**（建议）：
+  - `docs(YG): ...` / `docs(LK): ...` / `docs(KK): ...` / `docs(SK): ...` — 更新对应系列产品文档
+  - `docs: ...` — 更新仓库级说明文档
+  - `chore: ...` — 目录结构或仓库维护调整
+- **PR 提交前自查**：
+  - [ ] 已确认不包含任何[内容红线](#内容红线)中禁止的内部敏感信息
+  - [ ] 未直接提交大体积二进制文件（视频、大型 PDF、CAD/STEP 等）
+  - [ ] 图片与外部下载链接可正常访问
+  - [ ] 如有新增/下线产品，同步检查目录与状态说明
+- **审核与合并负责人**：[@ScottHong1](https://github.com/ScottHong1)
 
 ### 大文件存放规范
 
